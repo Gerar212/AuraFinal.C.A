@@ -4,6 +4,8 @@
 **Fecha de observación:** 2026-12-01<br>
 **Método:** navegación pública en Chrome, capturas de pantalla a 375 × 812 y 1280 × 900, DOM/viewport y Resource Timing desde DevTools del navegador, y Lighthouse 13.6.0 en modo móvil. No se inició sesión, ni se abrieron pantallas de registro, pago o datos privados.
 
+**Video comparativo:** [Descargar MP4 de 2 minutos](https://raw.githubusercontent.com/Gerar212/AuraFinal.C.A/gerar212-sprint-1-reverse-engineering/docs/video-comparativo.mp4). Incluye las vistas del prototipo y el puntaje de Lighthouse antes y después. GitHub descarga el archivo; ábrelo con un reproductor compatible con MP4.
+
 ## Evidencia visual
 
 Capturas originales, guardadas directamente desde Chrome sin descargar ni reutilizar recursos del sitio en el prototipo:
