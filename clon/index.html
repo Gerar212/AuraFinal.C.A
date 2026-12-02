@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Organiza tu presupuesto, ahorra con intención y avanza con Gerardo Economia C.A.">
+  <meta name="theme-color" content="#286b53">
+  <title>Gerardo Economia C.A. — organiza tu dinero</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Gerardo Economia C.A., inicio" data-screen-link="inicio">
+      <span class="brand-mark" aria-hidden="true">G</span>
+      <span class="brand-name">Gerardo <strong>Economia C.A.</strong></span>
+    </a>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Abrir navegación</span>
+      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+      <button class="nav-link" type="button" data-screen-link="inicio" aria-current="page">Inicio</button>
+      <button class="nav-link" type="button" data-screen-link="presupuesto">Presupuesto</button>
+      <button class="nav-link" type="button" data-screen-link="metas">Metas</button>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="page-view" data-screen="inicio" aria-labelledby="home-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Tus finanzas, más claras</p>
+          <h1 id="home-title">Organiza tu dinero <em>paso a paso.</em></h1>
+          <p class="hero-lede">Mira cuánto recibes, cuánto gastas y cuánto puedes guardar, todo en un solo lugar.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-screen-link="presupuesto">Ver presupuesto</button>
+            <button class="button button-secondary" type="button" data-screen-link="metas">Ver mis metas</button>
+          </div>
+          <p class="hero-footnote">Tú eliges qué anotar. No conectamos tus cuentas.</p>
+        </div>
+        <div class="hero-art" aria-label="Ilustración de un presupuesto mensual">
+          <div class="budget-illustration">
+            <div class="illus-top"><span class="illus-brand">GE</span><span class="illus-period">Resumen del mes</span></div>
+            <p class="illus-caption">Dinero disponible</p>
+            <p class="illus-total">$ 1.280<span>,00</span></p>
+            <div class="illus-row"><span class="illus-icon icon-green">↗</span><span>Vivienda</span><strong>$ 620</strong></div>
+            <div class="illus-row"><span class="illus-icon icon-gold">✳</span><span>Ahorros</span><strong>$ 380</strong></div>
+            <div class="illus-row"><span class="illus-icon icon-lilac">♡</span><span>Otros gastos</span><strong>$ 280</strong></div>
+            <div class="illus-meter"><span></span></div>
+            <p class="illus-note">Todo en orden</p>
+          </div>
+        </div>
+      </div>
+
+      <section class="intro-section content-wrap" aria-labelledby="method-title">
+        <div class="section-heading">
+          <p class="eyebrow eyebrow-dark">Fácil de usar</p>
+          <h2 id="method-title">Tu plan en tres pasos</h2>
+          <p>Empieza con lo que tienes y avanza a tu ritmo.</p>
+        </div>
+        <div class="step-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Anota tus ingresos</h3>
+            <p>Escribe cuánto dinero recibes cada mes.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Ordena tus gastos</h3>
+            <p>Separa lo que necesitas de lo que quieres ahorrar.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Sigue tus metas</h3>
+            <p>Mira tu progreso y ajusta tu plan cuando lo necesites.</p>
+          </article>
+        </div>
+        <div class="home-bottom-cta">
+          <div><p class="eyebrow">Empieza hoy</p><h2>Un paso a la vez.</h2></div>
+          <button class="button button-primary" type="button" data-screen-link="presupuesto">Ver presupuesto</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="page-view app-view" data-screen="presupuesto" aria-labelledby="budget-title" hidden>
+      <div class="view-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">Este mes</p>
+          <h1 id="budget-title">Presupuesto</h1>
+          <p>Revisa cuánto recibes, gastas y tienes disponible.</p>
+        </div>
+        <div class="month-picker" aria-label="Cambiar período">
+          <button class="icon-button" id="month-previous" type="button" aria-label="Mes anterior">‹</button>
+          <span id="month-label"></span>
+          <button class="icon-button" id="month-next" type="button" aria-label="Mes siguiente">›</button>
+        </div>
+      </div>
+      <div class="metric-grid" aria-label="Resumen del presupuesto">
+        <article class="metric-card metric-available">
+          <span class="metric-label">Dinero disponible</span>
+          <strong id="available-total">$ 12.450,00</strong>
+          <span class="metric-note">Para lo que viene</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Ingresos del mes</span>
+          <strong>$ 21.620,00</strong>
+          <span class="metric-note"><span class="status-dot"></span> Actualizados manualmente</span>
+        </article>
+        <article class="metric-card">
+          <span class="metric-label">Ya presupuestado</span>
+          <strong>$ 9.170,00</strong>
+          <span class="metric-note">En tus categorías</span>
+        </article>
+      </div>
+      <div class="budget-layout">
+        <section class="panel category-panel" aria-labelledby="categories-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow eyebrow-dark">Tus gastos</p><h2 id="categories-title">A dónde va tu dinero</h2></div>
+            <span class="demo-label">Ejemplo</span>
+          </div>
+          <div class="category-list">
+            <article class="category-row">
+              <span class="category-icon category-home" aria-hidden="true">⌂</span>
+              <div class="category-info"><h3>Vivienda</h3><span>Casa y servicios</span><div class="progress-track"><span style="width: 72%"></span></div></div>
+              <div class="category-amount"><strong>$ 2.150</strong><span>de $ 2.980</span></div>
+            </article>
+            <article class="category-row">
+              <span class="category-icon category-food" aria-hidden="true">✳</span>
+              <div class="category-info"><h3>Comida</h3><span>Mercado y comidas</span><div class="progress-track"><span style="width: 58%"></span></div></div>
+              <div class="category-amount"><strong>$ 740</strong><span>de $ 1.280</span></div>
+            </article>
+            <article class="category-row">
+              <span class="category-icon category-save" aria-hidden="true">◉</span>
+              <div class="category-info"><h3>Ahorros</h3><span>Dinero guardado</span><div class="progress-track"><span style="width: 44%"></span></div></div>
+              <div class="category-amount"><strong>$ 880</strong><span>de $ 2.000</span></div>
+            </article>
+            <article class="category-row">
+              <span class="category-icon category-life" aria-hidden="true">♡</span>
+              <div class="category-info"><h3>Otros gastos</h3><span>Transporte y cuidado personal</span><div class="progress-track"><span style="width: 35%"></span></div></div>
+              <div class="category-amount"><strong>$ 510</strong><span>de $ 1.450</span></div>
+            </article>
+          </div>
+          <p class="currency-note">Montos de ejemplo en USD. La moneda final está por definir.</p>
+        </section>
+        <aside class="panel activity-panel" aria-labelledby="activity-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow eyebrow-dark">Actividad</p><h2 id="activity-title">Últimos movimientos</h2></div>
+            <button class="icon-button add-button" id="open-transaction" type="button" aria-label="Registrar movimiento">+</button>
+          </div>
+          <ul class="transaction-list" id="transaction-list" aria-live="polite"></ul>
+          <button class="text-button" type="button" id="open-transaction-link">+ Registrar un movimiento</button>
+        </aside>
+      </div>
+    </section>
+
+    <section class="page-view app-view goals-view" data-screen="metas" aria-labelledby="goals-title" hidden>
+      <div class="view-heading">
+        <div>
+          <p class="eyebrow eyebrow-dark">Ahorro y deudas</p>
+          <h1 id="goals-title">Mis metas</h1>
+          <p>Mira cuánto llevas ahorrado y cuánto falta para tus objetivos.</p>
+        </div>
+        <button class="button button-primary" id="open-goal" type="button">+ Crear una meta</button>
+      </div>
+      <div class="goal-summary">
+        <div><span class="metric-label">Has ahorrado o pagado</span><strong>$ 2.860 <span>de $ 5.000</span></strong></div>
+        <div class="summary-progress" role="img" aria-label="57 por ciento del objetivo total"><span></span></div>
+        <p>Vas avanzando. Cada aporte cuenta.</p>
+      </div>
+      <div class="goal-grid" id="goal-grid" aria-live="polite"></div>
+      <p class="currency-note goal-disclaimer">Metas e importes de muestra; no son una recomendación financiera.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="#inicio" data-screen-link="inicio"><span class="brand-mark" aria-hidden="true">G</span><span class="brand-name">Gerardo <strong>Economia C.A.</strong></span></a>
+    <p>Una forma sencilla de ordenar tu dinero.</p>
+    <p class="privacy-note">Demo local: no conectamos cuentas ni enviamos tus datos. <a href="../docs/prd.md">Lee el PRD</a>.</p>
+  </footer>
+
+  <dialog class="form-dialog" id="transaction-dialog" aria-labelledby="transaction-dialog-title">
+    <form id="transaction-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow eyebrow-dark">Tu presupuesto</p><h2 id="transaction-dialog-title">Añadir un gasto o ingreso</h2></div><button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Cerrar">×</button></div>
+      <label for="transaction-description">Descripción</label>
+      <input id="transaction-description" name="description" required maxlength="60" placeholder="Ej. compra del mercado">
+      <div class="form-two-columns">
+        <div><label for="transaction-amount">Monto (USD)</label><input id="transaction-amount" name="amount" type="number" min="0.01" step="0.01" required inputmode="decimal" placeholder="0.00"></div>
+        <div><label for="transaction-kind">Tipo</label><select id="transaction-kind" name="kind"><option value="expense">Gasto</option><option value="income">Ingreso</option></select></div>
+      </div>
+      <label for="transaction-category">Categoría</label>
+      <select id="transaction-category" name="category"><option>Vivienda</option><option>Comida</option><option>Ahorros</option><option>Otros gastos</option></select>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Cancelar</button><button class="button button-primary" type="submit">Guardar</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="form-dialog" id="goal-dialog" aria-labelledby="goal-dialog-title">
+    <form id="goal-form" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow eyebrow-dark">Un paso a la vez</p><h2 id="goal-dialog-title">Crear una meta</h2></div><button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Cerrar">×</button></div>
+      <label for="goal-name">Nombre de la meta</label>
+      <input id="goal-name" name="name" required maxlength="48" placeholder="Ej. Fondo de tranquilidad">
+      <div class="form-two-columns">
+        <div><label for="goal-target">Monto objetivo (USD)</label><input id="goal-target" name="target" type="number" min="1" step="0.01" required inputmode="decimal" placeholder="0.00"></div>
+        <div><label for="goal-saved">Ya ahorrado (USD)</label><input id="goal-saved" name="saved" type="number" min="0" step="0.01" value="0" required inputmode="decimal"></div>
+      </div>
+      <div class="dialog-actions"><button class="button button-outline" type="button" data-close-dialog>Cancelar</button><button class="button button-primary" type="submit">Añadir meta</button></div>
+    </form>
+  </dialog>
+  <p class="sr-only" id="announcements" aria-live="polite"></p>
+</body>
+</html>
